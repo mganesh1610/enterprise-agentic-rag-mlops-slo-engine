@@ -1,0 +1,38 @@
+apiVersion: serving.kserve.io/v1beta1
+kind: InferenceService
+metadata:
+  name: qwen25-14b-awq-vllm
+  namespace: ai-inference
+  annotations:
+    autoscaling.knative.dev/target: "16"
+    autoscaling.knative.dev/metric: "concurrency"
+spec:
+  predictor:
+    minReplicas: 1
+    maxReplicas: 4
+    containers:
+      - name: kserve-container
+        image: vllm/vllm-openai:v0.6.4
+        args:
+          - "--model=Qwen/Qwen2.5-14B-Instruct-AWQ"
+          - "--quantization=awq"
+          - "--dtype=half"
+          - "--max-model-len=8192"
+          - "--gpu-memory-utilization=0.90"
+          - "--enable-prefix-caching"
+          - "--port=8080"
+        resources:
+          requests:
+            cpu: "4"
+            memory: "24Gi"
+            nvidia.com/gpu: "1"
+          limits:
+            cpu: "8"
+            memory: "32Gi"
+            nvidia.com/gpu: "1"
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 45
+          periodSeconds: 10
