@@ -1,0 +1,74 @@
+{
+  "module": "deterministic_workflow_governance",
+  "inherited_dataset_records": 154795,
+  "dag_decision_execution_separation_valid": true,
+  "dag_step_count": 7,
+  "workflows_executed": 200,
+  "outcome_breakdown": {
+    "COMMITTED": 176,
+    "AUTO_ROLLED_BACK_NFR_BREACH": 12,
+    "DLQ_ESCALATED_ROLLED_BACK": 5,
+    "HOLD_FOR_APPROVAL": 7
+  },
+  "rollback_events": 17,
+  "rollback_state_conservation_pct": 100.0,
+  "dead_letter_exceptions": 5,
+  "p50_orchestration_ms": 0.0007,
+  "p95_orchestration_ms": 0.0009,
+  "workflow_dag": [
+    {
+      "step_id": "context_grounding_retrieval",
+      "depends_on": [],
+      "plane": "decision",
+      "requires_approval": false
+    },
+    {
+      "step_id": "impact_and_dependency_assessment",
+      "depends_on": [
+        "context_grounding_retrieval"
+      ],
+      "plane": "decision",
+      "requires_approval": false
+    },
+    {
+      "step_id": "policy_and_approval_gate",
+      "depends_on": [
+        "impact_and_dependency_assessment"
+      ],
+      "plane": "decision",
+      "requires_approval": true
+    },
+    {
+      "step_id": "pre_change_state_snapshot",
+      "depends_on": [
+        "policy_and_approval_gate"
+      ],
+      "plane": "execution",
+      "requires_approval": false
+    },
+    {
+      "step_id": "canary_deterministic_apply",
+      "depends_on": [
+        "pre_change_state_snapshot"
+      ],
+      "plane": "execution",
+      "requires_approval": false
+    },
+    {
+      "step_id": "nfr_telemetry_verification",
+      "depends_on": [
+        "canary_deterministic_apply"
+      ],
+      "plane": "execution",
+      "requires_approval": false
+    },
+    {
+      "step_id": "commit_or_rollback",
+      "depends_on": [
+        "nfr_telemetry_verification"
+      ],
+      "plane": "execution",
+      "requires_approval": false
+    }
+  ]
+}
