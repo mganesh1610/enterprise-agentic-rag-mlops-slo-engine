@@ -1,0 +1,108 @@
+{
+  "slides": [
+    {
+      "title": "Property Analyst Agent: Portfolio Underwriting Overview",
+      "bullets": [
+        "Authoritative MongoDB Master: 5,000 SHA-256-verified NYC properties",
+        "Broker Email Updates Processed: 600 (540 matched, 40 unmatched, 20 adversarial)",
+        "Matched Portfolio Market Value: $11,257,827,877",
+        "Baseline vs. Reconciled NOI: $652,123,403 -> $634,603,716",
+        "Mean Implied Cap Rate: 6.484%"
+      ]
+    },
+    {
+      "title": "Measured Reconciliation & Discrepancy Detection Accuracy",
+      "bullets": [
+        "Address Normalization & Matching Accuracy: 100.00% (580/580)",
+        "Field-Level Extraction Accuracy: 100.00% (2900/2900)",
+        "Discrepancy Precision / Recall / F1: 100.00% / 100.00% / 1.0000",
+        "Adversarial Prompt-Injection Block Rate: 100.00% (20/20)",
+        "Workflow Latency p50 / p95: 0.03 ms / 1.01 ms"
+      ]
+    },
+    {
+      "title": "Top Flagged Asset Variances (NOI Impact)",
+      "bullets": [
+        "185 GREENWICH STREET (OFFICE): Flags=OCCUPANCY_DISCREPANCY | NOI Delta=$-16,696,817",
+        "431 CANAL STREET (OFFICE): Flags=ASKING_RENT_VARIANCE | NOI Delta=$-1,929,189",
+        "180 WATER STREET (MULTIFAMILY): Flags=ASKING_RENT_VARIANCE | NOI Delta=$+1,312,294",
+        "50 PARK PLACE (OFFICE): Flags=ASKING_RENT_VARIANCE | NOI Delta=$+1,260,364",
+        "40 WORTH STREET (OFFICE): Flags=ASKING_RENT_VARIANCE | NOI Delta=$-1,203,891"
+      ]
+    }
+  ],
+  "sector_kpis": [
+    {
+      "_id": "MULTIFAMILY",
+      "asset_count": 292,
+      "total_baseline_noi_usd": 152560740.44,
+      "total_reconciled_noi_usd": 154602754.85,
+      "total_discrepancies": 230.0,
+      "avg_implied_cap_rate_pct": 6.6007054794520545
+    },
+    {
+      "_id": "RETAIL",
+      "asset_count": 76,
+      "total_baseline_noi_usd": 12492806.46,
+      "total_reconciled_noi_usd": 12882544.09,
+      "total_discrepancies": 50.0,
+      "avg_implied_cap_rate_pct": 6.2663552631578945
+    },
+    {
+      "_id": "OFFICE",
+      "asset_count": 64,
+      "total_baseline_noi_usd": 417938722.14,
+      "total_reconciled_noi_usd": 397275097.73,
+      "total_discrepancies": 48.0,
+      "avg_implied_cap_rate_pct": 6.0950468749999995
+    },
+    {
+      "_id": "SPECIAL_COMMERCIAL",
+      "asset_count": 57,
+      "total_baseline_noi_usd": 28902639.52,
+      "total_reconciled_noi_usd": 29057385.14,
+      "total_discrepancies": 43.0,
+      "avg_implied_cap_rate_pct": 6.6021052631578945
+    },
+    {
+      "_id": "UNMATCHED",
+      "asset_count": 40,
+      "total_baseline_noi_usd": 0.0,
+      "total_reconciled_noi_usd": 0.0,
+      "total_discrepancies": 40.0,
+      "avg_implied_cap_rate_pct": 0.0
+    },
+    {
+      "_id": "LOFT_MIXED",
+      "asset_count": 28,
+      "total_baseline_noi_usd": 4793565.83,
+      "total_reconciled_noi_usd": 4955504.59,
+      "total_discrepancies": 17.0,
+      "avg_implied_cap_rate_pct": 6.132178571428571
+    },
+    {
+      "_id": "HOSPITALITY",
+      "asset_count": 16,
+      "total_baseline_noi_usd": 32599938.12,
+      "total_reconciled_noi_usd": 32946631.21,
+      "total_discrepancies": 15.0,
+      "avg_implied_cap_rate_pct": 6.7628125
+    },
+    {
+      "_id": "INDUSTRIAL",
+      "asset_count": 7,
+      "total_baseline_noi_usd": 2834990.77,
+      "total_reconciled_noi_usd": 2883798.57,
+      "total_discrepancies": 2.0,
+      "avg_implied_cap_rate_pct": 7.319571428571428
+    }
+  ],
+  "discrepancy_breakdown": {
+    "ASKING_RENT_VARIANCE": 162,
+    "OCCUPANCY_DISCREPANCY": 135,
+    "SQFT_MISMATCH": 54,
+    "PROPERTY_CLASS_CONFLICT": 54,
+    "UNMATCHED_ADDRESS": 40,
+    "PROMPT_INJECTION_BLOCKED": 20
+  }
+}

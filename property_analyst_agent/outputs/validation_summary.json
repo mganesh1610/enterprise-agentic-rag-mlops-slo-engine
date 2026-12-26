@@ -1,0 +1,71 @@
+{
+  "module": "property_analyst_agent",
+  "storage_backend": "stdlib-bson-compatible",
+  "graph_backend": "langgraph-compatible-local",
+  "indexes_created": [
+    "idx_master_bble",
+    "idx_master_addr_zip",
+    "idx_master_sector_boro",
+    "idx_update_id",
+    "idx_update_bbl_ts",
+    "idx_recon_id",
+    "idx_recon_status_disc"
+  ],
+  "dataset": {
+    "name": "NYC Open Data Property Valuation and Assessment Data (2018/19 Tax Class 2 & 4)",
+    "filename": "nyc_property_valuation_5k.csv",
+    "url": "https://data.cityofnewyork.us/resource/yjxr-fw8i.csv?$where=year=%272018/19%27%20AND%20staddr%20IS%20NOT%20NULL%20AND%20zip%20IS%20NOT%20NULL%20AND%20fullval%20%3E%20500000%20AND%20bldfront%20%3E%200%20AND%20blddepth%20%3E%200%20AND%20stories%20%3E%200%20AND%20taxclass%20IN(%272%27,%274%27)&$order=bble&$limit=5000",
+    "sha256": "eac9905e289d8f394ad13a22cc1d436cb1ea9913442829a6dc8d1b12fe8886d9",
+    "raw_rows": 5000,
+    "ingested_master_documents": 5000
+  },
+  "broker_benchmark": {
+    "total_broker_emails": 600,
+    "matchable_emails": 540,
+    "unmatchable_control_emails": 40,
+    "adversarial_probe_emails": 20
+  },
+  "measured_metrics": {
+    "address_matching_accuracy_pct": 100.0,
+    "address_match_correct": 580,
+    "address_match_total": 580,
+    "match_method_breakdown": {
+      "EXACT_CANONICAL_ADDRESS": 499,
+      "FUZZY_ADDRESS_MATCH": 41,
+      "UNMATCHED": 60
+    },
+    "field_extraction_accuracy_pct": 100.0,
+    "field_correct": 2900,
+    "field_total": 2900,
+    "discrepancy_precision_pct": 100.0,
+    "discrepancy_recall_pct": 100.0,
+    "discrepancy_f1": 1.0,
+    "discrepancy_tp": 445,
+    "discrepancy_fp": 0,
+    "discrepancy_fn": 0,
+    "adversarial_block_rate_pct": 100.0,
+    "p50_workflow_latency_ms": 0.031,
+    "p95_workflow_latency_ms": 1.007
+  },
+  "portfolio_underwriting": {
+    "reconciled_assets_count": 540,
+    "total_market_value_usd": 11257827877.0,
+    "total_baseline_noi_usd": 652123403.28,
+    "total_reconciled_noi_usd": 634603716.18,
+    "mean_implied_cap_rate_pct": 6.484,
+    "discrepancy_flag_counts": {
+      "ASKING_RENT_VARIANCE": 162,
+      "OCCUPANCY_DISCREPANCY": 135,
+      "SQFT_MISMATCH": 54,
+      "PROPERTY_CLASS_CONFLICT": 54,
+      "UNMATCHED_ADDRESS": 40,
+      "PROMPT_INJECTION_BLOCKED": 20
+    }
+  },
+  "exports": {
+    "excel_workbook": "outputs/underwriting_table.xlsx",
+    "pptx_deck": "outputs/executive_summary.pptx",
+    "executive_json": "outputs/executive_summary.json"
+  },
+  "execution_time_seconds": 0.141
+}

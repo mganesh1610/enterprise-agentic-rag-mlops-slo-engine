@@ -1,0 +1,91 @@
+{
+  "collections": {
+    "property_master": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "bble",
+          "raw_address",
+          "normalized_address",
+          "zip_code",
+          "property_sector",
+          "gba_sqft",
+          "market_value_usd",
+          "baseline_rent_psf",
+          "baseline_occ_pct",
+          "baseline_noi_usd"
+        ],
+        "properties": {
+          "bble": { "bsonType": "string", "pattern": "^[0-9]{10}$" },
+          "raw_address": { "bsonType": "string" },
+          "normalized_address": { "bsonType": "string" },
+          "zip_code": { "bsonType": "string" },
+          "borough": { "bsonType": "string" },
+          "property_sector": {
+            "enum": [
+              "OFFICE",
+              "RETAIL",
+              "MULTIFAMILY",
+              "LOFT_MIXED",
+              "HOSPITALITY",
+              "INDUSTRIAL",
+              "SPECIAL_COMMERCIAL"
+            ]
+          },
+          "gba_sqft": { "bsonType": ["double", "int"], "minimum": 1 },
+          "market_value_usd": { "bsonType": ["double", "int"], "minimum": 0 },
+          "baseline_rent_psf": { "bsonType": ["double", "int"], "minimum": 0 },
+          "baseline_occ_pct": { "bsonType": ["double", "int"], "minimum": 0, "maximum": 100 },
+          "baseline_noi_usd": { "bsonType": ["double", "int"] }
+        }
+      }
+    },
+    "broker_updates": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["update_id", "governance_status", "received_at"],
+        "properties": {
+          "update_id": { "bsonType": "string" },
+          "matched_bbl": { "bsonType": ["string", "null"] },
+          "raw_address": { "bsonType": "string" },
+          "normalized_address": { "bsonType": "string" },
+          "governance_status": { "enum": ["PASSED", "BLOCKED_PROMPT_INJECTION"] },
+          "received_at": { "bsonType": "string" }
+        }
+      }
+    },
+    "underwriting_reconciliations": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": [
+          "reconciliation_id",
+          "update_id",
+          "reconciliation_status",
+          "discrepancy_flags",
+          "discrepancy_count"
+        ],
+        "properties": {
+          "reconciliation_id": { "bsonType": "string" },
+          "update_id": { "bsonType": "string" },
+          "matched_bbl": { "bsonType": ["string", "null"] },
+          "property_sector": { "bsonType": "string" },
+          "match_method": { "bsonType": "string" },
+          "match_confidence": { "bsonType": ["double", "int"], "minimum": 0, "maximum": 1 },
+          "discrepancy_flags": { "bsonType": "array", "items": { "bsonType": "string" } },
+          "discrepancy_count": { "bsonType": "int", "minimum": 0 },
+          "reconciliation_status": {
+            "enum": [
+              "RECONCILED_CLEAN",
+              "RECONCILED_WITH_DISCREPANCIES",
+              "REVIEW_UNMATCHED",
+              "BLOCKED_GOVERNANCE"
+            ]
+          },
+          "baseline_noi_usd": { "bsonType": ["double", "int"] },
+          "reconciled_noi_usd": { "bsonType": ["double", "int"] },
+          "implied_cap_rate_pct": { "bsonType": ["double", "int"] }
+        }
+      }
+    }
+  }
+}
