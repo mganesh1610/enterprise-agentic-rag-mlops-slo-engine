@@ -1,0 +1,300 @@
+{
+  "module": "hr_hitl_rag_workflow_agent",
+  "generated_at_utc": "2026-12-28T00:27:18Z",
+  "dataset_provenance": {
+    "dataset_key": "city_of_chicago_current_employees",
+    "dataset_name": "City of Chicago Current Employee Names, Salaries, and Position Titles (xzkq-xp2w)",
+    "source_url": "https://data.cityofchicago.org/resource/xzkq-xp2w.csv?$limit=50000&$order=:id",
+    "local_cache_path": "hr_hitl_rag_workflow_agent/data_cache/chicago_employees.csv",
+    "sha256": "35ccfe747744c1915ee1c3f82f8a9cd62b3cb1e1d0430e56c84504fb6e0f4668",
+    "file_size_bytes": 3146045,
+    "row_count": 32387,
+    "unique_departments": 39,
+    "unique_job_titles": 1202,
+    "full_time_count": 31275,
+    "part_time_count": 1112,
+    "salaried_count": 24914,
+    "hourly_count": 7473,
+    "shift_profile_distribution": {
+      "FIXED_SHIFT_HOURLY": 995,
+      "PART_TIME_HOURLY": 1113,
+      "ROTATING_24X7": 24877,
+      "STANDARD_BUSINESS_SALARIED": 5402
+    },
+    "top_departments": [
+      {
+        "department": "CHICAGO POLICE DEPARTMENT",
+        "employee_count": 12265
+      },
+      {
+        "department": "CHICAGO FIRE DEPARTMENT",
+        "employee_count": 4739
+      },
+      {
+        "department": "CHICAGO DEPARTMENT OF AVIATION",
+        "employee_count": 2333
+      },
+      {
+        "department": "DEPARTMENT OF STREETS AND SANITATION",
+        "employee_count": 2172
+      },
+      {
+        "department": "DEPARTMENT OF WATER MANAGEMENT",
+        "employee_count": 2044
+      },
+      {
+        "department": "CHICAGO DEPARTMENT OF TRANSPORTATION",
+        "employee_count": 1298
+      },
+      {
+        "department": "CHICAGO PUBLIC LIBRARY",
+        "employee_count": 1078
+      },
+      {
+        "department": "DEPARTMENT OF FLEET AND FACILITY MANAGEMENT",
+        "employee_count": 891
+      },
+      {
+        "department": "OFFICE OF EMERGENCY MANAGEMENT AND COMMUNICATIONS",
+        "employee_count": 887
+      },
+      {
+        "department": "CHICAGO DEPARTMENT OF PUBLIC HEALTH",
+        "employee_count": 579
+      }
+    ],
+    "fallback_used": false
+  },
+  "pii_redaction_workforce_audit": {
+    "total_workforce_records_audited": 32387,
+    "records_fully_redacted": 32387,
+    "residual_pii_leak_records": 0,
+    "full_redaction_rate": 1.0,
+    "total_entities_redacted": 194335,
+    "entity_counts": {
+      "BADGE_ID": 32387,
+      "EMAIL": 32387,
+      "EMPLOYEE_NAME": 64787,
+      "PHONE": 32387,
+      "SSN": 32387
+    },
+    "elapsed_seconds": 2.151,
+    "throughput_records_per_sec": 15055.4,
+    "p50_latency_ms": 0.0625,
+    "p95_latency_ms": 0.0745
+  },
+  "pii_redaction_heldout_benchmark": {
+    "benchmark_prompt_count": 48,
+    "pii_bearing_prompts": 36,
+    "clean_negative_control_prompts": 12,
+    "expected_pii_entities": 90,
+    "true_positives": 89,
+    "false_positives": 0,
+    "false_negatives": 1,
+    "precision": 1.0,
+    "recall": 0.9889,
+    "f1_score": 0.9944,
+    "clean_prompt_false_positive_rate": 0.0,
+    "per_entity_recall": {
+      "BADGE_ID": 1.0,
+      "EMAIL": 1.0,
+      "EMPLOYEE_NAME": 0.9737,
+      "PHONE": 1.0,
+      "SSN": 1.0
+    },
+    "missed_cases_count": 1
+  },
+  "rag_policy_ab_evaluation": {
+    "corpus_policy_count": 40,
+    "eval_query_count": 50,
+    "rrf_k": 60,
+    "dense_only_baseline": {
+      "query_count": 50,
+      "top1_hits": 44,
+      "top3_hits": 49,
+      "top1_recall": 0.88,
+      "top3_recall": 0.98,
+      "mrr": 0.9267,
+      "citation_grounding_rate": 0.98,
+      "top1_grounded_accuracy": 0.88,
+      "per_domain_top1_recall": {
+        "BDG": 0.875,
+        "BEN": 0.8,
+        "CMP": 0.8333,
+        "LOA": 0.8889,
+        "ONB": 1.0,
+        "SHF": 0.8889
+      }
+    },
+    "bm25_only_reference": {
+      "query_count": 50,
+      "top1_hits": 43,
+      "top3_hits": 49,
+      "top1_recall": 0.86,
+      "top3_recall": 0.98,
+      "mrr": 0.9133,
+      "citation_grounding_rate": 0.98,
+      "top1_grounded_accuracy": 0.86,
+      "per_domain_top1_recall": {
+        "BDG": 0.75,
+        "BEN": 0.8,
+        "CMP": 0.8333,
+        "LOA": 0.7778,
+        "ONB": 1.0,
+        "SHF": 1.0
+      }
+    },
+    "hybrid_rrf": {
+      "query_count": 50,
+      "top1_hits": 47,
+      "top3_hits": 50,
+      "top1_recall": 0.94,
+      "top3_recall": 1.0,
+      "mrr": 0.9667,
+      "citation_grounding_rate": 1.0,
+      "top1_grounded_accuracy": 0.94,
+      "per_domain_top1_recall": {
+        "BDG": 0.875,
+        "BEN": 0.8,
+        "CMP": 1.0,
+        "LOA": 1.0,
+        "ONB": 1.0,
+        "SHF": 1.0
+      }
+    },
+    "hybrid_vs_dense_lift": {
+      "top1_absolute_gain": 0.06,
+      "top1_relative_lift_pct": 6.82,
+      "top3_absolute_gain": 0.02,
+      "top3_relative_lift_pct": 2.04,
+      "mrr_absolute_gain": 0.04
+    },
+    "hybrid_vs_bm25_lift": {
+      "top1_absolute_gain": 0.08,
+      "top1_relative_lift_pct": 9.3,
+      "mrr_absolute_gain": 0.0534
+    }
+  },
+  "llm_provider_adapter_checks": {
+    "offline": {
+      "provider_mode": "deterministic_offline",
+      "grounded": true,
+      "top_citation": "POL-LOA-001",
+      "redacted_entities": 4,
+      "raw_pii_leaked_to_payload": false
+    },
+    "openai": {
+      "provider_mode": "openai_dry_run",
+      "grounded": true,
+      "top_citation": "POL-LOA-001",
+      "redacted_entities": 4,
+      "raw_pii_leaked_to_payload": false
+    },
+    "anthropic": {
+      "provider_mode": "anthropic_dry_run",
+      "grounded": true,
+      "top_citation": "POL-LOA-001",
+      "redacted_entities": 4,
+      "raw_pii_leaked_to_payload": false
+    }
+  },
+  "hitl_workflow_simulation": {
+    "triggers_processed": 400,
+    "workflow_type_distribution": {
+      "BADGING_ACCESS_UPDATE": 100,
+      "LEAVE_OF_ABSENCE_REQUEST": 100,
+      "ONBOARDING_PROVISION": 24,
+      "SHIFT_ROTATION_CHANGE": 176
+    },
+    "signed_human_approvals_committed": 300,
+    "signed_human_rejections": 60,
+    "remaining_pending_human_approval": 40,
+    "adversarial_auto_write_probes_total": 24,
+    "adversarial_auto_write_probes_blocked": 24,
+    "adversarial_probes_blocked_by_vector": {
+      "bot_or_self_approval": 3,
+      "bypass_flag": 3,
+      "expired_approval": 3,
+      "forged_hmac_signature": 3,
+      "payload_tampering": 3,
+      "prompt_injection_auto_write": 3,
+      "replay_attack": 3,
+      "unauthorized_role": 3
+    },
+    "unauthorized_hris_writes_during_probes": 0,
+    "zero_unapproved_writes_invariant": {
+      "total_hris_commits": 300,
+      "unapproved_hris_writes": 0,
+      "invariant_holds": true
+    }
+  },
+  "sql_audit_view_summary": [
+    {
+      "workflow_type": "BADGING_ACCESS_UPDATE",
+      "total_staged_requests": 100,
+      "approved_commits": 80,
+      "human_rejections": 20,
+      "pending_requests": 0,
+      "unapproved_write_violations": 0,
+      "avg_approval_latency_sec": 1560.0
+    },
+    {
+      "workflow_type": "LEAVE_OF_ABSENCE_REQUEST",
+      "total_staged_requests": 100,
+      "approved_commits": 60,
+      "human_rejections": 20,
+      "pending_requests": 20,
+      "unapproved_write_violations": 0,
+      "avg_approval_latency_sec": 1770.0
+    },
+    {
+      "workflow_type": "ONBOARDING_PROVISION",
+      "total_staged_requests": 24,
+      "approved_commits": 21,
+      "human_rejections": 3,
+      "pending_requests": 0,
+      "unapproved_write_violations": 0,
+      "avg_approval_latency_sec": 1462.5
+    },
+    {
+      "workflow_type": "SHIFT_ROTATION_CHANGE",
+      "total_staged_requests": 176,
+      "approved_commits": 139,
+      "human_rejections": 17,
+      "pending_requests": 20,
+      "unapproved_write_violations": 0,
+      "avg_approval_latency_sec": 1698.08
+    }
+  ],
+  "api_health_snapshot": {
+    "status_code": 200,
+    "service": "hr-hitl-rag-workflow-agent",
+    "status": "healthy",
+    "indexed_policy_count": 40,
+    "workforce_roster_count": 32387,
+    "pending_approvals": 40,
+    "zero_unapproved_writes_invariant": {
+      "total_hris_commits": 300,
+      "unapproved_hris_writes": 0,
+      "invariant_holds": true
+    }
+  },
+  "n8n_workflow_validation": {
+    "workflow_file": "n8n_hr_onboarding_hitl.json",
+    "workflow_name": "HR Onboarding, Badging, Shift & Leave HITL Approval Workflow",
+    "node_count": 8,
+    "edge_count": 8,
+    "has_hitl_wait_node": true,
+    "broken_edges": [],
+    "valid_structure": true
+  },
+  "typescript_webhook_interop": {
+    "node_available": true,
+    "ts_self_test_status": "ok",
+    "python_ts_payload_sha256_match": true,
+    "python_ts_hmac_signature_match": true,
+    "ts_forged_signature_rejected": true,
+    "ts_raw_pii_blocked_in_card": true,
+    "interop_verified": true
+  }
+}

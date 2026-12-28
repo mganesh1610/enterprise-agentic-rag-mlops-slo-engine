@@ -1,0 +1,7 @@
+data_cache/
+*.csv
+*.zip
+*.db
+__pycache__/
+*.pyc
+.pytest_cache/

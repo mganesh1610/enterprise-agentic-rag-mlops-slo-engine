@@ -1,0 +1,253 @@
+{
+  "name": "HR Onboarding, Badging, Shift & Leave HITL Approval Workflow",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "timezone": "America/Chicago"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "hr-hitl-rag-workflow-agent-v1"
+  },
+  "tags": [
+    { "name": "hr-operations" },
+    { "name": "hitl-approval-gate" },
+    { "name": "pii-redaction" },
+    { "name": "hybrid-rag" }
+  ],
+  "nodes": [
+    {
+      "id": "node-1-workday-trigger",
+      "name": "Workday HRIS Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 320],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "workday-hr-trigger",
+        "responseMode": "onReceived",
+        "options": {}
+      }
+    },
+    {
+      "id": "node-2-pii-and-stage",
+      "name": "PII Redaction & Stage HITL Approval",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 320],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.HR_AGENT_API_BASE_URL || 'http://127.0.0.1:8000' }}/v1/hr/webhooks/hris-trigger",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "node-3-security-check",
+      "name": "Verify Trigger Not Blocked",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [740, 320],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-staged",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "PENDING_HUMAN_APPROVAL",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "cond-no-auto-write",
+              "leftValue": "={{ $json.hris_write_executed }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "node-4-slack-card",
+      "name": "Dispatch Redacted Slack Approval Card",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1020, 220],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SLACK_HITL_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.slack_webhook_payload) }}"
+      }
+    },
+    {
+      "id": "node-5-teams-card",
+      "name": "Dispatch Redacted Teams Adaptive Card",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1020, 400],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.TEAMS_HITL_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.teams_webhook_payload) }}"
+      }
+    },
+    {
+      "id": "node-6-wait-human",
+      "name": "Wait for Signed Human Approval Callback",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [1300, 310],
+      "parameters": {
+        "resume": "webhook",
+        "options": {
+          "webhookSuffix": "={{ $json.approval_id }}"
+        },
+        "limitWaitTime": true,
+        "resumeUnit": "hours",
+        "resumeAmount": 24
+      }
+    },
+    {
+      "id": "node-7-verify-and-commit",
+      "name": "Verify HMAC Signature & Commit HRIS Write",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1560, 310],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.HR_AGENT_API_BASE_URL || 'http://127.0.0.1:8000' }}/v1/hr/webhooks/hitl-decision",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}"
+      }
+    },
+    {
+      "id": "node-8-blocked-audit",
+      "name": "Log Blocked Adversarial Trigger",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [1020, 580],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "audit-status",
+              "name": "audit_outcome",
+              "value": "BLOCKED_AT_HITL_GATE_ZERO_WRITES",
+              "type": "string"
+            },
+            {
+              "id": "audit-reason",
+              "name": "error_detail",
+              "value": "={{ $json.error || 'Rejected by HITL security policy' }}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Workday HRIS Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "PII Redaction & Stage HITL Approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PII Redaction & Stage HITL Approval": {
+      "main": [
+        [
+          {
+            "node": "Verify Trigger Not Blocked",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Trigger Not Blocked": {
+      "main": [
+        [
+          {
+            "node": "Dispatch Redacted Slack Approval Card",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Dispatch Redacted Teams Adaptive Card",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log Blocked Adversarial Trigger",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dispatch Redacted Slack Approval Card": {
+      "main": [
+        [
+          {
+            "node": "Wait for Signed Human Approval Callback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dispatch Redacted Teams Adaptive Card": {
+      "main": [
+        [
+          {
+            "node": "Wait for Signed Human Approval Callback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for Signed Human Approval Callback": {
+      "main": [
+        [
+          {
+            "node": "Verify HMAC Signature & Commit HRIS Write",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {}
+}
